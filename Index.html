@@ -9,8 +9,8 @@
 <!-- ================= OPEN GRAPH ================= -->
 <meta property="og:title" content="Motos BERA 🏍️ | Pasión sobre dos ruedas">
 <meta property="og:description" content="Encuentra la moto de tus sueños en Ciudad Ojeda. Repuestos originales y 1 año de garantía. ¡Cotiza ya!">
-<meta property="og:image" content="https://i.postimg.cc/gcKMZ2Ps/1793399672496.jpg">
-<meta property="og:url" content="https://motos-bera-demo.netlify.app">
+<meta property="og:image" content="https://i.postimg.cc/mrKrNF9M/1793399672496-3.jpg">
+<meta property="og:url" content="https://motos-bera.pages.dev">
 <meta property="og:type" content="website">
 <!-- ============================================== -->
 
@@ -20,15 +20,15 @@
 
 <style>
   :root {
-    --negro-fondo: #111111; 
-    --negro-tarjeta: #1c1c1c;
+    --negro-fondo: #0a0a0a; 
+    --negro-tarjeta: #151515;
     --rojo: #d32f2f; 
     --rojo-hover: #b71c1c;
     --amarillo: #fbc02d;
     --blanco: #ffffff;
-    --gris-texto: #aaaaaa;
+    --gris-texto: #a0a0a0;
     --radio: 8px;
-    --sombra: 0 10px 30px rgba(0,0,0,0.5);
+    --sombra: 0 10px 30px rgba(0,0,0,0.6);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -50,29 +50,38 @@
   .vista { display: none; }
   .vista.activa { 
     display: block; 
-    animation: fadeInPage 0.5s ease-in-out forwards; 
+    animation: fadeInPage 0.45s ease-out forwards; 
   }
-  @keyframes fadeInPage { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInPage { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 
   /* NAV */
   header {
     position: fixed; top: 0; left: 0; width: 100%; z-index: 50;
-    background: rgba(17, 17, 17, 0.95);
-    backdrop-filter: blur(10px);
+    background: rgba(10, 10, 10, 0.92);
+    backdrop-filter: blur(12px);
     border-bottom: 2px solid var(--rojo);
   }
   .nav { display: flex; align-items: center; justify-content: space-between; height: 75px; position: relative; }
   
   .logo-container { display: flex; align-items: center; text-decoration: none; z-index: 2; cursor: pointer; }
-  .logo-img { width: 55px; height: 55px; border-radius: 50%; object-fit: cover; border: 2px solid var(--blanco); background: var(--blanco); transition: transform 0.3s; }
-  .logo-img:hover { transform: scale(1.05); }
+  .logo-img { width: 55px; height: 55px; border-radius: 50%; object-fit: cover; object-position: center center; border: 2px solid var(--blanco); background: var(--blanco); transition: transform 0.3s; }
+  .logo-img:hover { transform: scale(1.05) rotate(5deg); }
 
   .nav-links { display: flex; gap: 25px; align-items: center; }
   .nav-links a { color: var(--blanco); text-decoration: none; font-size: 14px; font-weight: 700; text-transform: uppercase; transition: color 0.2s; cursor: pointer; }
   .nav-links a:hover { color: var(--amarillo); }
   
-  .btn-nav { background: var(--rojo); color: var(--blanco) !important; padding: 10px 25px; border-radius: 4px; transition: background 0.3s, transform 0.2s; margin-left: 10px; }
-  .btn-nav:hover { background: var(--rojo-hover); transform: translateY(-2px); }
+  /* BOTONES CON DEGRADADO */
+  .btn-nav { 
+    background: linear-gradient(135deg, var(--rojo), var(--rojo-hover)); 
+    color: var(--blanco) !important; 
+    padding: 10px 25px; 
+    border-radius: 4px; 
+    transition: all 0.3s; 
+    margin-left: 10px; 
+    box-shadow: 0 4px 15px rgba(211,47,47,0.3);
+  }
+  .btn-nav:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(211,47,47,0.5); }
 
   /* HAMBURGUESA */
   .hamburger-btn { display: none; background: none; border: none; color: var(--blanco); font-size: 28px; cursor: pointer; padding: 5px; z-index: 2; transition: transform 0.2s; }
@@ -83,10 +92,10 @@
   .mobile-menu {
     display: flex; flex-direction: column; position: absolute;
     top: 75px; left: 0; width: 100%; background: var(--negro-tarjeta);
-    border-bottom: 2px solid var(--rojo); box-shadow: 0 10px 15px rgba(0,0,0,0.5); z-index: 49;
+    border-bottom: 2px solid var(--rojo); box-shadow: 0 10px 15px rgba(0,0,0,0.8); z-index: 49;
     max-height: 0; opacity: 0; visibility: hidden; overflow: hidden;
     padding: 0 20px; transform: translateY(-15px);
-    transition: max-height 0.4s ease, opacity 0.3s ease, transform 0.3s ease, padding 0.3s ease, visibility 0.4s;
+    transition: max-height 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease, transform 0.3s ease, padding 0.3s ease, visibility 0.4s;
   }
   .mobile-menu.activo { max-height: 350px; opacity: 1; visibility: visible; padding: 10px 20px 20px; transform: translateY(0); }
   .mobile-menu a { color: var(--blanco); text-decoration: none; font-size: 15px; font-weight: 700; padding: 15px 0; border-bottom: 1px solid #333; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; }
@@ -102,7 +111,7 @@
       position: absolute; 
       left: 50%; 
       transform: translateX(-50%); 
-      background: var(--rojo); 
+      background: linear-gradient(135deg, var(--rojo), var(--rojo-hover)); 
       color: var(--blanco) !important; 
       padding: 8px 20px; 
       border-radius: 4px; 
@@ -110,219 +119,381 @@
       font-size: 13px; 
       font-weight: 800; 
       text-transform: uppercase; 
+      box-shadow: 0 4px 15px rgba(211,47,47,0.3);
     }
     .mobile-center-btn:active { transform: translateX(-50%) scale(0.95); }
     
     .logo-img { width: 50px; height: 50px; } 
   }
 
-  /* HERO */
+  /* HERO A PANTALLA COMPLETA CON FONDO BORROSO */
   .hero {
-    height: 100vh; min-height: 600px;
-    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
-    display: flex; align-items: center; justify-content: center; text-align: center; padding-top: 75px;
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    padding: 85px 0 32px;
   }
-  .hero-content { max-width: 900px; padding: 20px; }
-  
-  .hero h1 { font-size: clamp(40px, 6vw, 75px); font-weight: 900; line-height: 1.1; margin-bottom: 20px; font-style: italic; text-transform: uppercase; }
-  .hero h1 span { color: var(--rojo); text-shadow: 0 0 20px rgba(211,47,47,0.5); }
-  .hero p { font-size: 18px; font-weight: 400; margin-bottom: 40px; color: var(--gris-texto); }
-  
-  .btn-hero { display: inline-block; background: var(--rojo); color: var(--blanco); padding: 18px 45px; font-size: 16px; font-weight: 800; text-transform: uppercase; text-decoration: none; transition: all 0.3s; border: none; border-radius: 4px; cursor: pointer; box-shadow: 0 5px 15px rgba(211,47,47,0.4); }
-  .btn-hero:hover { background: var(--rojo-hover); transform: scale(1.05); }
 
-  /* REDUCCIÓN DEL HERO EN MÓVIL */
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    filter: blur(5px);
+    transform: scale(1.06);
+    z-index: 0;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(10,10,10,0.58) 62%, rgba(10,10,10,0.84) 100%);
+    z-index: 1;
+  }
+
+  .hero-content { max-width: 900px; padding: 16px 20px; position: relative; z-index: 2; }
+  
+  .hero h1 { font-size: clamp(38px, 6vw, 75px); font-weight: 900; line-height: 1.08; margin-bottom: 16px; font-style: italic; text-transform: uppercase; text-shadow: 0 4px 20px rgba(0,0,0,0.85); }
+  .hero h1 span { color: var(--rojo); text-shadow: 0 0 22px rgba(211,47,47,0.7); }
+  .hero p { font-size: 17px; font-weight: 400; margin-bottom: 28px; color: #ececec; text-shadow: 0 2px 12px rgba(0,0,0,0.9); }
+  
+  .btn-hero { 
+    display: inline-block; 
+    background: linear-gradient(135deg, var(--rojo), #9e1616); 
+    color: var(--blanco); 
+    padding: 16px 40px; 
+    font-size: 15px; 
+    font-weight: 800; 
+    text-transform: uppercase; 
+    text-decoration: none; 
+    transition: all 0.3s; 
+    border: none; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    box-shadow: 0 8px 25px rgba(211,47,47,0.45); 
+  }
+  .btn-hero:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 12px 30px rgba(211,47,47,0.65); }
+
+  /* ESPACIADO Y ENCUADRE DEL HERO EN MÓVIL */
   @media(max-width: 768px) {
-    .hero h1 { font-size: 32px; } 
-    .hero p { font-size: 14px; margin-bottom: 25px; }
-    .btn-hero { padding: 14px 30px; font-size: 13px; width: 85%; } 
+    .hero { min-height: 100vh; min-height: 100dvh; padding: 82px 0 24px; }
+    .hero-content { padding: 10px 16px; }
+    .hero h1 { font-size: 29px; line-height: 1.12; margin-bottom: 12px; } 
+    .hero p { font-size: 13px; line-height: 1.45; margin-bottom: 18px; }
+    .btn-hero { padding: 12px 24px; font-size: 12px; width: auto; min-width: 210px; } 
   }
 
   /* SECCIONES GENERALES */
-  section { padding: 90px 0; }
-  .titulo-seccion { text-align: center; margin-bottom: 50px; }
-  .titulo-seccion h2 { font-size: clamp(30px, 4vw, 45px); font-weight: 900; text-transform: uppercase; color: var(--blanco); margin-bottom: 10px; font-style: italic; }
+  section { padding: 75px 0; }
+  .titulo-seccion { text-align: center; margin-bottom: 36px; }
+  .titulo-seccion h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 900; text-transform: uppercase; color: var(--blanco); margin-bottom: 10px; font-style: italic; }
   .titulo-seccion h2 span { color: var(--rojo); }
-  .titulo-seccion p { color: var(--gris-texto); font-size: 16px; max-width: 600px; margin: 0 auto; }
+  .titulo-seccion p { color: var(--gris-texto); font-size: 15px; max-width: 650px; margin: 0 auto; }
 
-  /* CATÁLOGO */
+  /* CATÁLOGO + BUSCADOR EN TIEMPO REAL CON ANIMACIONES ESCALONADAS */
   #catalogo { background: var(--negro-fondo); }
-  .grid-productos { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
+
+  .buscador-wrapper {
+    max-width: 640px;
+    margin: 0 auto 24px;
+    position: relative;
+  }
+  .buscador-box {
+    display: flex;
+    align-items: center;
+    background: var(--negro-tarjeta);
+    border: 1px solid #2e2e2e;
+    border-radius: var(--radio);
+    padding: 4px 12px;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+  .buscador-box:focus-within {
+    border-color: var(--rojo);
+    box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.2);
+  }
+  .buscador-icono {
+    color: var(--gris-texto);
+    font-size: 16px;
+    margin-right: 10px;
+    user-select: none;
+  }
+  .buscador-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--blanco);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    padding: 11px 6px;
+    outline: none;
+  }
+  .buscador-input::placeholder { color: #7a7a7a; }
+  .btn-limpiar-busqueda {
+    background: #242424;
+    color: var(--gris-texto);
+    border: none;
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.95);
+    transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s, color 0.2s;
+  }
+  .btn-limpiar-busqueda.visible { opacity: 1; pointer-events: auto; transform: scale(1); }
+  .btn-limpiar-busqueda:hover { background: var(--rojo); color: var(--blanco); }
+
+  .nota-referencial {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--gris-texto);
+    margin-bottom: 24px;
+  }
+  .nota-referencial strong { color: var(--amarillo); }
+
+  .grid-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 22px;
+    align-items: start;
+  }
   
   .producto-card {
-    background: var(--negro-tarjeta); border-radius: var(--radio); overflow: hidden;
-    box-shadow: var(--sombra); border: 1px solid #333;
-    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-    display: flex; flex-direction: column;
+    --delay-filtro: 0ms;
+    background: var(--negro-tarjeta);
+    border-radius: var(--radio);
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    border: 1px solid #222;
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    max-height: 520px;
+    transition:
+      opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1) var(--delay-filtro),
+      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1) var(--delay-filtro),
+      max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1) var(--delay-filtro),
+      margin-bottom 0.32s ease var(--delay-filtro),
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
   }
-  .producto-card:hover { transform: translateY(-8px); border-color: var(--rojo); box-shadow: 0 15px 35px rgba(211, 47, 47, 0.2); }
-  
-  .producto-img { height: 220px; background: #222; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
-  .producto-img img { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; transition: transform 0.4s; }
-  .producto-card:hover .producto-img img { transform: scale(1.1); }
-  .producto-img::after { content: "Foto Moto"; position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.7); color: white; padding: 4px 8px; font-size: 10px; border-radius: 4px; }
-  
-  .producto-info { padding: 20px; flex: 1; display: flex; flex-direction: column; text-align: center; }
-  .producto-info h3 { font-size: 24px; font-weight: 900; color: var(--blanco); margin-bottom: 5px; text-transform: uppercase; }
-  .producto-info .precio { font-size: 22px; font-weight: 700; color: var(--amarillo); margin-bottom: 20px; }
-  
-  .acciones-producto { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; }
-  .btn-especificaciones { background: transparent; color: var(--gris-texto); border: 2px solid #444; padding: 10px 5px; font-size: 11px; font-weight: 800; text-transform: uppercase; border-radius: 4px; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; }
-  .btn-especificaciones:hover { border-color: var(--blanco); color: var(--blanco); }
-  .btn-cotizar { background: transparent; color: var(--rojo); border: 2px solid var(--rojo); padding: 10px 5px; font-size: 11px; font-weight: 800; text-transform: uppercase; border-radius: 4px; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; }
-  .btn-cotizar:hover { background: var(--rojo); color: var(--blanco); }
 
-  /* REQUISITOS (2 COLUMNAS EN MÓVIL) */
+  .producto-card.filtro-entrada-pendiente {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+    transition: none;
+  }
+
+  .producto-card.filtro-ocultando {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+    pointer-events: none;
+    transition:
+      opacity 0.22s ease var(--delay-filtro),
+      transform 0.24s ease var(--delay-filtro);
+  }
+
+  .producto-card.filtro-colapsada {
+    display: none;
+  }
+
+  .producto-card:not(.filtro-ocultando):hover {
+    transform: translateY(-6px) scale(1);
+    border-color: var(--rojo);
+    box-shadow: 0 14px 30px rgba(211, 47, 47, 0.22);
+  }
+  
+  /* ENCUADRE COMPACTO SIN APLASTAR NI CORTAR MAL */
+  .producto-img { height: 175px; background: #0d0d0d; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .producto-img img { width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0.92; transition: transform 0.5s ease; }
+  .producto-card:hover .producto-img img { transform: scale(1.06); opacity: 1; }
+  .producto-cilindrada { position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.82); color: var(--amarillo); padding: 3px 8px; font-size: 10px; font-weight: 800; border-radius: 4px; border: 1px solid #333; letter-spacing: 0.5px; }
+  
+  .producto-info { padding: 16px; flex: 1; display: flex; flex-direction: column; text-align: center; }
+  .producto-info h3 { font-size: 20px; font-weight: 900; color: var(--blanco); margin-bottom: 4px; text-transform: uppercase; }
+  .producto-info .precio { font-size: 19px; font-weight: 700; color: var(--amarillo); margin-bottom: 2px; }
+  .producto-info .tipo-ref { font-size: 11px; color: var(--gris-texto); margin-bottom: 14px; }
+  
+  .acciones-producto { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+  .btn-especificaciones { background: transparent; color: var(--gris-texto); border: 2px solid #333; padding: 9px 6px; font-size: 11px; font-weight: 800; text-transform: uppercase; border-radius: 4px; cursor: pointer; transition: 0.25s; display: flex; align-items: center; justify-content: center; }
+  .btn-especificaciones:hover { border-color: var(--blanco); color: var(--blanco); }
+  .btn-cotizar { background: transparent; color: var(--rojo); border: 2px solid var(--rojo); padding: 9px 6px; font-size: 11px; font-weight: 800; text-transform: uppercase; border-radius: 4px; cursor: pointer; transition: 0.25s; display: flex; align-items: center; justify-content: center; }
+  .btn-cotizar:hover { background: var(--rojo); color: var(--blanco); box-shadow: 0 0 15px rgba(211,47,47,0.4); }
+
+  .sin-resultados {
+    opacity: 0;
+    transform: translateY(10px);
+    max-height: 0;
+    overflow: hidden;
+    text-align: center;
+    background: var(--negro-tarjeta);
+    border: 1px dashed #333;
+    border-radius: var(--radio);
+    padding: 0 20px;
+    margin-top: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease, max-height 0.3s ease, padding 0.3s ease, margin-top 0.3s ease;
+  }
+  .sin-resultados.visible {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 220px;
+    padding: 36px 20px;
+    margin-top: 12px;
+    pointer-events: auto;
+  }
+  .sin-resultados p { color: var(--gris-texto); font-size: 14px; margin-bottom: 14px; }
+  .btn-reset-filtro {
+    background: var(--rojo);
+    color: var(--blanco);
+    border: none;
+    border-radius: 4px;
+    padding: 10px 18px;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  /* REQUISITOS */
   #requisitos { background: var(--negro-tarjeta); }
   .grid-requisitos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
-  .requisito-card { background: var(--negro-fondo); padding: 30px 20px; text-align: center; border-radius: var(--radio); border-bottom: 3px solid var(--rojo); transition: transform 0.3s; }
+  .requisito-card { background: var(--negro-fondo); padding: 28px 18px; text-align: center; border-radius: var(--radio); border-bottom: 3px solid var(--rojo); transition: transform 0.3s; }
   .requisito-card:hover { transform: translateY(-5px); }
-  .requisito-card .icono { font-size: 40px; margin-bottom: 15px; }
-  .requisito-card h4 { font-size: 16px; font-weight: 700; color: var(--blanco); }
-  .requisito-card p { font-size: 13px; color: var(--gris-texto); margin-top: 5px; }
-  .aviso-requisitos { text-align: center; margin-top: 30px; font-size: 16px; color: var(--amarillo); font-weight: 700; }
+  .requisito-card .icono { font-size: 36px; margin-bottom: 12px; }
+  .requisito-card h4 { font-size: 15px; font-weight: 700; color: var(--blanco); }
+  .requisito-card p { font-size: 13px; color: var(--gris-texto); margin-top: 4px; }
+  .aviso-requisitos { text-align: center; margin-top: 26px; font-size: 15px; color: var(--amarillo); font-weight: 700; }
 
   @media(max-width: 768px) {
-    .grid-requisitos { 
-      grid-template-columns: repeat(2, 1fr); 
-      gap: 12px; 
-    }
-    .requisito-card { padding: 20px 10px; }
-    .requisito-card .icono { font-size: 30px; margin-bottom: 10px; }
+    .grid-requisitos { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .requisito-card { padding: 18px 10px; }
+    .requisito-card .icono { font-size: 28px; margin-bottom: 8px; }
     .requisito-card h4 { font-size: 13px; }
     .requisito-card p { font-size: 11px; }
   }
 
-  /* CLIENTES FELICES (CARRUSEL) */
+  /* CLIENTES FELICES (SOLO PERSONAS EN MOTO / JUNTO A SU MOTO) */
   #clientes { background: var(--negro-fondo); }
   .clientes-wrapper { position: relative; width: 100%; border-radius: var(--radio); overflow: hidden; }
   .clientes-container { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; gap: 15px; padding-bottom: 10px; }
   .clientes-container::-webkit-scrollbar { display: none; }
   
   .cliente-card { 
-    flex: 0 0 100%; 
-    scroll-snap-align: start; 
-    height: 350px; 
-    background: #333; 
-    border-radius: var(--radio); 
-    position: relative; 
-    overflow: hidden; 
-    border: 2px solid transparent; 
-    transition: border 0.3s; 
+    flex: 0 0 100%; scroll-snap-align: start; height: 410px; 
+    background: #111; border-radius: var(--radio); position: relative; overflow: hidden; 
+    border: 2px solid transparent; transition: border 0.3s; 
   }
-  .cliente-card img { width: 100%; height: 100%; object-fit: cover; opacity: 0.9; transition: transform 0.3s; }
+  .cliente-card img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; opacity: 0.92; transition: transform 0.4s; }
   .cliente-card:hover { border-color: var(--rojo); }
-  .cliente-card:hover img { transform: scale(1.05); }
-  .cliente-card::after { content: "Cliente BERA"; position: absolute; bottom: 15px; left: 15px; background: var(--rojo); color: white; padding: 6px 14px; font-size: 14px; font-weight: 700; border-radius: 4px; z-index: 2; }
+  .cliente-card:hover img { transform: scale(1.03); opacity: 1; }
+  .cliente-etiqueta { position: absolute; bottom: 15px; left: 15px; background: rgba(211, 47, 47, 0.95); color: white; padding: 7px 14px; font-size: 13px; font-weight: 700; border-radius: 4px; z-index: 2; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
 
-  .carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 45px; height: 45px; border-radius: 50%; background: rgba(0,0,0,0.6); border: 1px solid #444; color: white; font-size: 18px; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; transition: all 0.3s ease; backdrop-filter: blur(4px); }
+  .carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; background: rgba(0,0,0,0.72); border: 1px solid #444; color: white; font-size: 17px; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; transition: all 0.3s ease; backdrop-filter: blur(4px); }
   .carousel-btn:hover { background: var(--rojo); border-color: var(--rojo); }
-  .carousel-btn.prev { left: 15px; }
-  .carousel-btn.next { right: 15px; }
+  .carousel-btn.prev { left: 14px; }
+  .carousel-btn.next { right: 14px; }
   .carousel-btn.hidden { opacity: 0; pointer-events: none; }
 
   @media(max-width: 768px) {
-    .cliente-card { height: 250px; }
-    .cliente-card::after { font-size: 11px; padding: 4px 10px; bottom: 10px; left: 10px; }
+    .cliente-card { height: 280px; }
+    .cliente-etiqueta { font-size: 11px; padding: 5px 10px; bottom: 10px; left: 10px; }
   }
 
   /* UBICACIÓN */
   #ubicacion { background: var(--negro-tarjeta); }
-  .mapa-card { background: var(--negro-fondo); border-radius: var(--radio); padding: 50px 30px; text-align: center; max-width: 700px; margin: 0 auto; border: 1px solid #333; box-shadow: var(--sombra); border-top: 4px solid var(--rojo); }
-  .mapa-card h3 { font-size: 28px; font-weight: 900; color: var(--blanco); margin-bottom: 10px; }
-  .mapa-card p { color: var(--gris-texto); font-size: 16px; margin-bottom: 30px; line-height: 1.8; }
-  .btn-mapa { background: var(--rojo); color: white; text-decoration: none; padding: 15px 30px; border-radius: 4px; font-weight: 700; font-size: 16px; display: inline-flex; align-items: center; gap: 10px; transition: 0.3s; width: 100%; justify-content: center; }
-  .btn-mapa:hover { background: var(--rojo-hover); transform: translateY(-3px); }
+  .mapa-card { background: var(--negro-fondo); border-radius: var(--radio); padding: 45px 28px; text-align: center; max-width: 700px; margin: 0 auto; border: 1px solid #222; box-shadow: var(--sombra); border-top: 4px solid var(--rojo); }
+  .mapa-card h3 { font-size: 26px; font-weight: 900; color: var(--blanco); margin-bottom: 10px; }
+  .mapa-card p { color: var(--gris-texto); font-size: 15px; margin-bottom: 26px; line-height: 1.8; }
+  .btn-mapa { background: linear-gradient(135deg, var(--rojo), var(--rojo-hover)); color: white; text-decoration: none; padding: 15px 30px; border-radius: 4px; font-weight: 700; font-size: 15px; display: inline-flex; align-items: center; gap: 10px; transition: 0.3s; width: 100%; justify-content: center; box-shadow: 0 4px 15px rgba(211,47,47,0.3); }
+  .btn-mapa:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(211,47,47,0.5); }
 
-  /* ==================== PÁGINAS INTERNAS (VISTAS) ==================== */
-  .header-pagina-interna { background: var(--negro-fondo); padding: 100px 20px 20px; border-bottom: 1px solid #333; margin-bottom: 40px; }
-  .btn-volver { display: inline-flex; align-items: center; gap: 8px; color: var(--blanco); text-decoration: none; font-weight: 700; cursor: pointer; background: none; border: none; font-size: 16px; font-family: 'Montserrat', sans-serif; transition: color 0.3s; }
+  /* ==================== PÁGINAS INTERNAS (CARRUSEL ARRIBA, DETALLES ABAJO) ==================== */
+  .header-pagina-interna { background: var(--negro-fondo); padding: 95px 20px 18px; border-bottom: 1px solid #222; margin-bottom: 28px; }
+  .btn-volver { display: inline-flex; align-items: center; gap: 8px; color: var(--blanco); text-decoration: none; font-weight: 700; cursor: pointer; background: none; border: none; font-size: 15px; font-family: 'Montserrat', sans-serif; transition: color 0.3s; }
   .btn-volver:hover { color: var(--rojo); }
 
-  .detalle-contenedor { max-width: 900px; margin: 0 auto 80px; padding: 0 20px; }
+  .detalle-contenedor { max-width: 900px; margin: 0 auto 75px; padding: 0 20px; }
   .detalle-card { background: var(--negro-tarjeta); border-radius: var(--radio); overflow: hidden; box-shadow: var(--sombra); border-top: 5px solid var(--rojo); }
   
-  .carousel-wrapper { position: relative; width: 100%; height: 400px; overflow: hidden; background: #000; }
+  .carousel-wrapper { position: relative; width: 100%; height: 390px; overflow: hidden; background: #000; }
   .carousel-container { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; width: 100%; height: 100%; }
   .carousel-container::-webkit-scrollbar { display: none; }
-  .carousel-img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; }
+  .carousel-img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; object-position: center; scroll-snap-align: start; }
   
-  .carousel-dots { position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10; background: rgba(0,0,0,0.5); padding: 5px 10px; border-radius: 20px; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.3); transition: all 0.3s ease; cursor: pointer; }
+  .carousel-dots { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10; background: rgba(0,0,0,0.65); padding: 6px 12px; border-radius: 20px; backdrop-filter: blur(4px); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.35); transition: all 0.3s ease; cursor: pointer; }
   .dot.active { background: var(--rojo); transform: scale(1.3); }
 
-  .detalle-info { padding: 40px; }
-  .detalle-info h2 { font-size: 36px; color: var(--blanco); margin-bottom: 10px; font-style: italic; text-transform: uppercase; font-weight: 900; }
-  .detalle-precio { font-size: 28px; font-weight: 700; color: var(--amarillo); margin-bottom: 20px; display: block; }
-  .detalle-desc { font-size: 16px; color: var(--gris-texto); line-height: 1.8; margin-bottom: 30px; }
+  .detalle-info { padding: 34px 36px; }
+  .detalle-info h2 { font-size: 34px; color: var(--blanco); margin-bottom: 8px; font-style: italic; text-transform: uppercase; font-weight: 900; }
+  .detalle-precio { font-size: 26px; font-weight: 700; color: var(--amarillo); margin-bottom: 6px; display: block; }
+  .detalle-ref-aviso { font-size: 12px; color: var(--gris-texto); margin-bottom: 18px; display: block; }
+  .detalle-desc { font-size: 15px; color: var(--gris-texto); line-height: 1.75; margin-bottom: 26px; }
   
-  .specs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px; }
-  .spec-item { background: var(--negro-fondo); padding: 15px; border-radius: 6px; border-left: 3px solid var(--rojo); }
-  .spec-label { display: block; font-size: 12px; color: var(--gris-texto); text-transform: uppercase; font-weight: 700; margin-bottom: 5px; }
-  .spec-valor { font-size: 16px; color: var(--blanco); font-weight: 700; }
+  .specs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 28px; }
+  .spec-item { background: var(--negro-fondo); padding: 14px 16px; border-radius: 6px; border-left: 3px solid var(--rojo); }
+  .spec-label { display: block; font-size: 11px; color: var(--gris-texto); text-transform: uppercase; font-weight: 700; margin-bottom: 4px; }
+  .spec-valor { font-size: 15px; color: var(--blanco); font-weight: 700; }
 
-  .btn-reservar-grande { display: block; width: 100%; background: var(--rojo); color: var(--blanco); text-align: center; padding: 18px; font-size: 16px; font-weight: 800; text-transform: uppercase; border-radius: 4px; border: none; cursor: pointer; transition: background 0.3s; }
-  .btn-reservar-grande:hover { background: var(--rojo-hover); }
+  .btn-reservar-grande { display: block; width: 100%; background: linear-gradient(135deg, var(--rojo), var(--rojo-hover)); color: var(--blanco); text-align: center; padding: 17px; font-size: 15px; font-weight: 800; text-transform: uppercase; border-radius: 4px; border: none; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 15px rgba(211,47,47,0.3); }
+  .btn-reservar-grande:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(211,47,47,0.5); }
 
   @media(max-width: 768px) {
-    .carousel-wrapper { height: 250px; }
-    .detalle-info { padding: 25px 20px; }
-    .detalle-info h2 { font-size: 28px; }
+    .carousel-wrapper { height: 240px; }
+    .detalle-info { padding: 24px 18px; }
+    .detalle-info h2 { font-size: 26px; }
+    .detalle-precio { font-size: 22px; }
     .specs-grid { grid-template-columns: 1fr; }
     
-    .acciones-producto { gap: 5px; }
-    .btn-especificaciones, .btn-cotizar { font-size: 10px; padding: 8px 2px; }
+    .acciones-producto { gap: 6px; }
+    .btn-especificaciones, .btn-cotizar { font-size: 10px; padding: 8px 4px; }
   }
 
   /* FOOTER */
-  footer { background: #000; color: var(--blanco); padding: 50px 0 30px; text-align: center; border-top: 1px solid #333; }
-  .footer-social { display: flex; justify-content: center; gap: 15px; margin-bottom: 25px; }
-  .footer-social a { display: inline-flex; align-items: center; gap: 8px; color: var(--blanco); text-decoration: none; font-size: 14px; font-weight: 600; background: rgba(255,255,255,0.1); padding: 10px 20px; border-radius: 30px; transition: background 0.3s, transform 0.3s; }
-  .footer-social a:hover { background: var(--rojo); transform: translateY(-3px); }
+  footer { background: #000; color: var(--blanco); padding: 48px 0 28px; text-align: center; border-top: 1px solid #222; }
+  .footer-social { display: flex; justify-content: center; gap: 15px; margin-bottom: 22px; flex-wrap: wrap; }
+  .footer-social a { display: inline-flex; align-items: center; gap: 8px; color: var(--blanco); text-decoration: none; font-size: 14px; font-weight: 600; background: rgba(255,255,255,0.05); padding: 10px 20px; border-radius: 30px; transition: background 0.3s, transform 0.3s; border: 1px solid #222; }
+  .footer-social a:hover { background: var(--rojo); transform: translateY(-3px); border-color: var(--rojo); }
   .footer-social svg { width: 20px; height: 20px; fill: currentColor; }
   footer p { font-size: 14px; color: var(--gris-texto); margin-bottom: 5px; }
 
-  /* MODAL DE COTIZACIÓN */
-  .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 100; opacity: 0; visibility: hidden; transition: opacity 0.3s ease; }
+  /* MODAL DE COTIZACIÓN CON CRISTAL */
+  .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.65); backdrop-filter: blur(8px); z-index: 100; opacity: 0; visibility: hidden; transition: opacity 0.3s ease; }
   .modal-overlay.activo { opacity: 1; visibility: visible; }
   
-  .modal-cotizar { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -45%) scale(0.95); background: var(--negro-tarjeta); width: 90%; max-width: 450px; border-radius: var(--radio); padding: 40px; z-index: 101; box-shadow: 0 20px 50px rgba(0,0,0,0.8); border: 1px solid #444; opacity: 0; visibility: hidden; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+  .modal-cotizar { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -45%) scale(0.95); background: var(--negro-tarjeta); width: 90%; max-width: 450px; border-radius: var(--radio); padding: 36px; z-index: 101; box-shadow: 0 20px 50px rgba(0,0,0,0.8); border: 1px solid #333; opacity: 0; visibility: hidden; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
   .modal-cotizar.activo { opacity: 1; visibility: visible; transform: translate(-50%, -50%) scale(1); }
   
-  .modal-cotizar h3 { font-size: 26px; font-weight: 900; color: var(--blanco); margin-bottom: 5px; text-align: center; text-transform: uppercase; }
-  .modal-cotizar .subtitle { font-size: 14px; color: var(--amarillo); text-align: center; margin-bottom: 25px; font-weight: 700; }
+  .modal-cotizar h3 { font-size: 24px; font-weight: 900; color: var(--blanco); margin-bottom: 5px; text-align: center; text-transform: uppercase; }
+  .modal-cotizar .subtitle { font-size: 13px; color: var(--amarillo); text-align: center; margin-bottom: 6px; font-weight: 700; }
+  .modal-cotizar .modal-ref-nota { font-size: 11px; color: var(--gris-texto); text-align: center; margin-bottom: 20px; }
   
-  .form-group { margin-bottom: 15px; }
+  .form-group { margin-bottom: 14px; }
   .form-group label { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; margin-bottom: 5px; color: var(--gris-texto); }
-  .form-group input, .form-group select { width: 100%; padding: 12px; border: 1px solid #444; border-radius: 4px; font-family: 'Montserrat', sans-serif; font-size: 14px; outline: none; background: var(--negro-fondo); color: var(--blanco); }
+  .form-group input, .form-group select { width: 100%; padding: 11px 12px; border: 1px solid #333; border-radius: 4px; font-family: 'Montserrat', sans-serif; font-size: 14px; outline: none; background: var(--negro-fondo); color: var(--blanco); transition: border 0.3s; }
   .form-group input:focus, .form-group select:focus { border-color: var(--rojo); }
   
-  .btn-cerrar-modal { position: absolute; top: 15px; right: 20px; background: none; border: none; font-size: 24px; cursor: pointer; color: var(--gris-texto); transition: color 0.2s; }
+  .btn-cerrar-modal { position: absolute; top: 14px; right: 18px; background: none; border: none; font-size: 24px; cursor: pointer; color: var(--gris-texto); transition: color 0.2s; }
   .btn-cerrar-modal:hover { color: var(--rojo); }
   
-  .btn-enviar-cotizacion { width: 100%; background: #25D366; color: white; border: none; padding: 15px; font-size: 16px; font-weight: 800; border-radius: 4px; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 20px; transition: background 0.3s; text-transform: uppercase; }
-  .btn-enviar-cotizacion:hover { background: #1ebe52; }
+  .btn-enviar-cotizacion { width: 100%; background: #25D366; color: white; border: none; padding: 15px; font-size: 15px; font-weight: 800; border-radius: 4px; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 18px; transition: all 0.3s; text-transform: uppercase; box-shadow: 0 4px 15px rgba(37,211,102,0.3); }
+  .btn-enviar-cotizacion:hover { background: #1ebe52; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,211,102,0.5); }
 
   /* ANIMACIONES SCROLL */
-  .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+  .reveal { opacity: 0; transform: translateY(24px); transition: all 0.7s ease-out; }
   .reveal.active { opacity: 1; transform: translateY(0); }
-
-  /* ==================== OCULTAR BADGE NETLIFY (REFORZADO) ==================== */
-  iframe[src*="netlify"],
-  iframe[title*="Netlify"],
-  .netlify-badge,
-  div[id*="netlify"],
-  a[href*="netlify.com"][target="_blank"],
-  div[style*="position: fixed"][style*="bottom: 0px"][style*="right: 0px"],
-  div[style*="position:fixed"][style*="bottom:0px"][style*="right:0px"] {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-    width: 0 !important;
-    height: 0 !important;
-    z-index: -9999 !important;
-  }
 </style>
 </head>
 <body>
@@ -332,7 +503,7 @@
   <div class="contenedor">
     <nav class="nav">
       <a class="logo-container" onclick="mostrarVista('inicio')">
-        <img src="https://i.postimg.cc/gcKMZ2Ps/1793399672496.jpg" alt="BERA Motorcycles" class="logo-img">
+        <img src="https://i.postimg.cc/mrKrNF9M/1793399672496-3.jpg" alt="BERA Motorcycles" class="logo-img">
       </a>
       
       <div class="nav-links">
@@ -371,70 +542,118 @@
     <div class="contenedor">
       <div class="titulo-seccion reveal">
         <h2>Nuestros <span>Modelos</span></h2>
-        <p>Precios especiales en modelos seleccionados. Promo válida en Ciudad Ojeda.</p>
+        <p>Busca por modelo, cilindrada o característica y revisa la disponibilidad en Ciudad Ojeda.</p>
       </div>
 
-      <div class="grid-productos">
+      <!-- BUSCADOR EN TIEMPO REAL -->
+      <div class="buscador-wrapper reveal">
+        <div class="buscador-box">
+          <span class="buscador-icono">🔍</span>
+          <input
+            type="text"
+            id="buscadorModelos"
+            class="buscador-input"
+            placeholder="Buscar modelo o cilindrada (ej. SBR, León, 150cc, 200cc, disco...)"
+            autocomplete="off"
+          >
+          <button type="button" id="btnLimpiarBusqueda" class="btn-limpiar-busqueda" onclick="limpiarBusqueda()">Limpiar</button>
+        </div>
+      </div>
+
+      <p class="nota-referencial reveal">
+        <strong>Precios referenciales (Ref.):</strong> Los montos mostrados son referenciales y están sujetos a confirmación y disponibilidad al momento de cotizar.
+      </p>
+
+      <div class="grid-productos" id="gridModelos">
         <!-- SBR -->
-        <div class="producto-card reveal">
-          <div class="producto-img"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="SBR"></div>
+        <div class="producto-card reveal" data-busqueda="sbr 150cc 8.5kw 90km/h electrico pata urbana diaria">
+          <div class="producto-img">
+            <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Modelo SBR" loading="lazy">
+            <span class="producto-cilindrada">150cc</span>
+          </div>
           <div class="producto-info">
             <h3>SBR</h3>
             <div class="precio">Ref. $1,080</div>
+            <span class="tipo-ref">Precio referencial</span>
             <div class="acciones-producto">
               <button class="btn-especificaciones" onclick="mostrarVista('moto-sbr')">Ver Detalles</button>
               <button class="btn-cotizar" onclick="abrirModal('SBR', '1080')">Cotizar</button>
             </div>
           </div>
         </div>
+
         <!-- LEÓN -->
-        <div class="producto-card reveal">
-          <div class="producto-img"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="León"></div>
+        <div class="producto-card reveal" data-busqueda="leon león 150cc 13hp 95km/h disco doble carretera suspension">
+          <div class="producto-img">
+            <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Modelo León" loading="lazy">
+            <span class="producto-cilindrada">150cc</span>
+          </div>
           <div class="producto-info">
             <h3>LEÓN</h3>
             <div class="precio">Ref. $1,200</div>
+            <span class="tipo-ref">Precio referencial</span>
             <div class="acciones-producto">
               <button class="btn-especificaciones" onclick="mostrarVista('moto-leon')">Ver Detalles</button>
               <button class="btn-cotizar" onclick="abrirModal('León', '1200')">Cotizar</button>
             </div>
           </div>
         </div>
+
         <!-- BRF -->
-        <div class="producto-card reveal">
-          <div class="producto-img"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="BRF"></div>
+        <div class="producto-card reveal" data-busqueda="brf 150cc 11hp 90km/h tanque 12l trabajo paseo versatil">
+          <div class="producto-img">
+            <img src="https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Modelo BRF" loading="lazy">
+            <span class="producto-cilindrada">150cc</span>
+          </div>
           <div class="producto-info">
             <h3>BRF</h3>
             <div class="precio">Ref. $1,060</div>
+            <span class="tipo-ref">Precio referencial</span>
             <div class="acciones-producto">
               <button class="btn-especificaciones" onclick="mostrarVista('moto-brf')">Ver Detalles</button>
               <button class="btn-cotizar" onclick="abrirModal('BRF', '1060')">Cotizar</button>
             </div>
           </div>
         </div>
+
         <!-- MILÁN -->
-        <div class="producto-card reveal">
-          <div class="producto-img"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Milán"></div>
+        <div class="producto-card reveal" data-busqueda="milan milán 150cc 11.5hp 95km/h electrico estilo">
+          <div class="producto-img">
+            <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Modelo Milán" loading="lazy">
+            <span class="producto-cilindrada">150cc</span>
+          </div>
           <div class="producto-info">
             <h3>MILÁN</h3>
             <div class="precio">Ref. $1,220</div>
+            <span class="tipo-ref">Precio referencial</span>
             <div class="acciones-producto">
               <button class="btn-especificaciones" onclick="mostrarVista('moto-milan')">Ver Detalles</button>
               <button class="btn-cotizar" onclick="abrirModal('Milán', '1220')">Cotizar</button>
             </div>
           </div>
         </div>
+
         <!-- BR200 -->
-        <div class="producto-card reveal">
-          <div class="producto-img"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="BR200"></div>
+        <div class="producto-card reveal" data-busqueda="br200 200cc 15hp 110km/h tanque 15l cilindrada potencia">
+          <div class="producto-img">
+            <img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Modelo BR200" loading="lazy">
+            <span class="producto-cilindrada">200cc</span>
+          </div>
           <div class="producto-info">
             <h3>BR200</h3>
             <div class="precio">Ref. $1,450</div>
+            <span class="tipo-ref">Precio referencial</span>
             <div class="acciones-producto">
               <button class="btn-especificaciones" onclick="mostrarVista('moto-br200')">Ver Detalles</button>
               <button class="btn-cotizar" onclick="abrirModal('BR200', '1450')">Cotizar</button>
             </div>
           </div>
         </div>
+      </div>
+
+      <div class="sin-resultados" id="sinResultados">
+        <p>No encontramos ningún modelo que coincida con tu búsqueda.</p>
+        <button type="button" class="btn-reset-filtro" onclick="limpiarBusqueda()">Ver todos los modelos</button>
       </div>
     </div>
   </section>
@@ -466,11 +685,22 @@
       <div class="clientes-wrapper reveal">
         <button class="carousel-btn prev hidden" onclick="scrollClientes(this, -1)">❮</button>
         <div class="clientes-container" onscroll="updateClientesArrows(this.parentElement)">
-          <div class="cliente-card"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cliente 1"></div>
-          <div class="cliente-card"><img src="https://images.unsplash.com/photo-1558980664-10ea909e061e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cliente 2"></div>
-          <div class="cliente-card"><img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cliente 3"></div>
-          <div class="cliente-card"><img src="https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cliente 4"></div>
-          <div class="cliente-card"><img src="https://images.unsplash.com/photo-1558980394-0e4577599146?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cliente 5"></div>
+          <div class="cliente-card">
+            <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Cliente montado en su moto" loading="lazy">
+            <span class="cliente-etiqueta">Cliente BERA · En ruta</span>
+          </div>
+          <div class="cliente-card">
+            <img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Motociclista sobre dos ruedas" loading="lazy">
+            <span class="cliente-etiqueta">Cliente BERA · Estrenando moto</span>
+          </div>
+          <div class="cliente-card">
+            <img src="https://images.unsplash.com/photo-1558980664-3a031cf67ea8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Rider conduciendo su motocicleta" loading="lazy">
+            <span class="cliente-etiqueta">Cliente BERA · Ciudad Ojeda</span>
+          </div>
+          <div class="cliente-card">
+            <img src="https://images.unsplash.com/photo-1558981285-6f0c94958bb6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Motorizado junto a su moto" loading="lazy">
+            <span class="cliente-etiqueta">Cliente BERA · Entrega garantizada</span>
+          </div>
         </div>
         <button class="carousel-btn next" onclick="scrollClientes(this, 1)">❯</button>
       </div>
@@ -493,7 +723,7 @@
   </section>
 </main>
 
-<!-- ==================== VISTAS INTERNAS: MOTOS ==================== -->
+<!-- ==================== VISTAS INTERNAS: CARRUSEL ARRIBA Y DETALLES ABAJO ==================== -->
 
 <!-- SBR -->
 <main id="vista-moto-sbr" class="vista">
@@ -503,10 +733,9 @@
       <div class="carousel-wrapper">
         <button class="carousel-btn prev hidden" onclick="scrollCarousel(this, -1)">❮</button>
         <div class="carousel-container" onscroll="updateArrows(this.parentElement)">
-          <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="carousel-img">
-          <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="carousel-img">
-          <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="carousel-img">
-          <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="carousel-img">
+          <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="SBR vista lateral" class="carousel-img" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="SBR en conducción" class="carousel-img" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="SBR detalle" class="carousel-img" loading="lazy">
         </div>
         <button class="carousel-btn next" onclick="scrollCarousel(this, 1)">❯</button>
         <div class="carousel-dots"></div>
@@ -514,6 +743,7 @@
       <div class="detalle-info">
         <h2>SBR</h2>
         <span class="detalle-precio">Ref. $1,080</span>
+        <span class="detalle-ref-aviso">Precio referencial sujeto a confirmación y disponibilidad.</span>
         <p class="detalle-desc">La compañera perfecta para tu día a día. Diseño deportivo, bajo consumo y la potencia justa para dominar la ciudad con estilo.</p>
         <div class="specs-grid">
           <div class="spec-item"><span class="spec-label">Motor</span><span class="spec-valor">150cc</span></div>
@@ -535,10 +765,9 @@
       <div class="carousel-wrapper">
         <button class="carousel-btn prev hidden" onclick="scrollCarousel(this, -1)">❮</button>
         <div class="carousel-container" onscroll="updateArrows(this.parentElement)">
-          <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="carousel-img">
-          <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="carousel-img">
-          <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="carousel-img">
-          <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="carousel-img">
+          <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="León vista principal" class="carousel-img" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="León en ruta" class="carousel-img" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="León perfil" class="carousel-img" loading="lazy">
         </div>
         <button class="carousel-btn next" onclick="scrollCarousel(this, 1)">❯</button>
         <div class="carousel-dots"></div>
@@ -546,6 +775,7 @@
       <div class="detalle-info">
         <h2>LEÓN</h2>
         <span class="detalle-precio">Ref. $1,200</span>
+        <span class="detalle-ref-aviso">Precio referencial sujeto a confirmación y disponibilidad.</span>
         <p class="detalle-desc">El rey de la carretera. Mayor potencia, frenos de disco doble y una suspensión preparada para cualquier terreno.</p>
         <div class="specs-grid">
           <div class="spec-item"><span class="spec-label">Motor</span><span class="spec-valor">150cc</span></div>
@@ -567,9 +797,9 @@
       <div class="carousel-wrapper">
         <button class="carousel-btn prev hidden" onclick="scrollCarousel(this, -1)">❮</button>
         <div class="carousel-container" onscroll="updateArrows(this.parentElement)">
-          <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="carousel-img">
-          <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="carousel-img">
-          <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="carousel-img">
+          <img src="https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="BRF vista principal" class="carousel-img" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1558980664-3a031cf67ea8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="BRF en carretera" class="carousel-img" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1558981285-6f0c94958bb6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="BRF detalle" class="carousel-img" loading="lazy">
         </div>
         <button class="carousel-btn next" onclick="scrollCarousel(this, 1)">❯</button>
         <div class="carousel-dots"></div>
@@ -577,6 +807,7 @@
       <div class="detalle-info">
         <h2>BRF</h2>
         <span class="detalle-precio">Ref. $1,060</span>
+        <span class="detalle-ref-aviso">Precio referencial sujeto a confirmación y disponibilidad.</span>
         <p class="detalle-desc">Elegancia y eficiencia. Un modelo versátil que se adapta tanto al trabajo como al paseo. Ideal para quienes buscan un equilibrio perfecto.</p>
         <div class="specs-grid">
           <div class="spec-item"><span class="spec-label">Motor</span><span class="spec-valor">150cc</span></div>
@@ -598,9 +829,9 @@
       <div class="carousel-wrapper">
         <button class="carousel-btn prev hidden" onclick="scrollCarousel(this, -1)">❮</button>
         <div class="carousel-container" onscroll="updateArrows(this.parentElement)">
-          <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="carousel-img">
-          <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="carousel-img">
-          <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="carousel-img">
+          <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Milán vista principal" class="carousel-img" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1558981285-6f0c94958bb6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Milán con conductor" class="carousel-img" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Milán perfil" class="carousel-img" loading="lazy">
         </div>
         <button class="carousel-btn next" onclick="scrollCarousel(this, 1)">❯</button>
         <div class="carousel-dots"></div>
@@ -608,6 +839,7 @@
       <div class="detalle-info">
         <h2>MILÁN</h2>
         <span class="detalle-precio">Ref. $1,220</span>
+        <span class="detalle-ref-aviso">Precio referencial sujeto a confirmación y disponibilidad.</span>
         <p class="detalle-desc">Estilo italiano en cada curva. Un diseño aerodinámico y colores vibrantes para quienes quieren destacar en cada esquina.</p>
         <div class="specs-grid">
           <div class="spec-item"><span class="spec-label">Motor</span><span class="spec-valor">150cc</span></div>
@@ -629,9 +861,9 @@
       <div class="carousel-wrapper">
         <button class="carousel-btn prev hidden" onclick="scrollCarousel(this, -1)">❮</button>
         <div class="carousel-container" onscroll="updateArrows(this.parentElement)">
-          <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="carousel-img">
-          <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="carousel-img">
-          <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="carousel-img">
+          <img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="BR200 vista principal" class="carousel-img" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1558980664-3a031cf67ea8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="BR200 en ruta" class="carousel-img" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="BR200 detalle" class="carousel-img" loading="lazy">
         </div>
         <button class="carousel-btn next" onclick="scrollCarousel(this, 1)">❯</button>
         <div class="carousel-dots"></div>
@@ -639,6 +871,7 @@
       <div class="detalle-info">
         <h2>BR200</h2>
         <span class="detalle-precio">Ref. $1,450</span>
+        <span class="detalle-ref-aviso">Precio referencial sujeto a confirmación y disponibilidad.</span>
         <p class="detalle-desc">Máxima cilindrada y poder. Para los que no se conforman con menos y buscan una experiencia de conducción superior en cada viaje.</p>
         <div class="specs-grid">
           <div class="spec-item"><span class="spec-label">Motor</span><span class="spec-valor">200cc</span></div>
@@ -665,8 +898,8 @@
         TikTok
       </a>
     </div>
-    <p>© 2024 BERA Motorcycles. Todos los derechos reservados.</p>
-    <p style="font-size: 12px; opacity: 0.5;">Página de demostración · Las imágenes son referenciales</p>
+    <p>© 2026 BERA Motorcycles. Todos los derechos reservados.</p>
+    <p style="font-size: 12px; opacity: 0.55;">Página de demostración · Precios referenciales e imágenes ilustrativas</p>
   </div>
 </footer>
 
@@ -676,6 +909,7 @@
   <button class="btn-cerrar-modal" id="btnCerrarModal">✕</button>
   <h3>Cotiza tu Moto</h3>
   <div class="subtitle" id="modalModelo">Modelo</div>
+  <p class="modal-ref-nota">Precio referencial sujeto a confirmación al momento de enviar.</p>
   
   <form id="formCotizar">
     <input type="hidden" id="inputModelo" value="">
@@ -717,6 +951,99 @@
 </div>
 
 <script>
+  // Normalizar texto para búsqueda sin tildes ni mayúsculas
+  function normalizarTexto(texto) {
+    return texto
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim();
+  }
+
+  // --- BUSCADOR EN TIEMPO REAL CON TRANSICIONES ESCALONADAS ---
+  const buscadorInput = document.getElementById('buscadorModelos');
+  const btnLimpiarBusqueda = document.getElementById('btnLimpiarBusqueda');
+  const tarjetasModelos = Array.from(document.querySelectorAll('#gridModelos .producto-card'));
+  const sinResultados = document.getElementById('sinResultados');
+  let filtroTimerSalida = null;
+
+  function filtrarModelos() {
+    const termino = normalizarTexto(buscadorInput.value);
+    btnLimpiarBusqueda.classList.toggle('visible', termino.length > 0);
+
+    if (filtroTimerSalida) {
+      clearTimeout(filtroTimerSalida);
+      filtroTimerSalida = null;
+    }
+
+    const coincidencias = [];
+    const noCoincidencias = [];
+
+    tarjetasModelos.forEach(card => {
+      const datosBusqueda = normalizarTexto(card.dataset.busqueda || '');
+      const coincide = termino === '' || datosBusqueda.includes(termino);
+      if (coincide) {
+        coincidencias.push(card);
+      } else {
+        noCoincidencias.push(card);
+      }
+    });
+
+    // 1. Animar salida escalonada de las tarjetas que ya no coinciden
+    noCoincidencias.forEach((card, idx) => {
+      if (!card.classList.contains('filtro-colapsada')) {
+        card.style.setProperty('--delay-filtro', `${Math.min(idx * 35, 140)}ms`);
+        card.classList.remove('filtro-entrada-pendiente');
+        card.classList.add('filtro-ocultando');
+      }
+    });
+
+    // 2. Preparar entrada escalonada de las tarjetas que coinciden
+    coincidencias.forEach((card, idx) => {
+      const estabaColapsada = card.classList.contains('filtro-colapsada') || card.classList.contains('filtro-ocultando');
+      card.classList.remove('filtro-ocultando', 'filtro-colapsada', 'reveal');
+      card.classList.add('active');
+
+      if (estabaColapsada) {
+        card.style.setProperty('--delay-filtro', '0ms');
+        card.classList.add('filtro-entrada-pendiente');
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            card.style.setProperty('--delay-filtro', `${Math.min(idx * 55, 260)}ms`);
+            card.classList.remove('filtro-entrada-pendiente');
+          });
+        });
+      } else {
+        card.style.setProperty('--delay-filtro', `${Math.min(idx * 35, 160)}ms`);
+      }
+    });
+
+    // 3. Colapsar tarjetas ocultas tras su animación para que las restantes suban suavemente
+    if (noCoincidencias.length > 0) {
+      const maxDelaySalida = Math.min((noCoincidencias.length - 1) * 35, 140) + 230;
+      filtroTimerSalida = setTimeout(() => {
+        noCoincidencias.forEach(card => {
+          if (card.classList.contains('filtro-ocultando')) {
+            card.classList.add('filtro-colapsada');
+            card.classList.remove('filtro-ocultando');
+          }
+        });
+        sinResultados.classList.toggle('visible', coincidencias.length === 0);
+      }, maxDelaySalida);
+    } else {
+      sinResultados.classList.toggle('visible', coincidencias.length === 0);
+    }
+  }
+
+  function limpiarBusqueda() {
+    buscadorInput.value = '';
+    filtrarModelos();
+    buscadorInput.focus();
+  }
+
+  buscadorInput.addEventListener('input', filtrarModelos);
+
   // --- SISTEMA DE VISTAS ---
   function mostrarVista(idVista, seccionScrollear = null) {
     document.querySelectorAll('.vista').forEach(vista => vista.classList.remove('activa'));
@@ -726,7 +1053,6 @@
     setTimeout(() => {
       vistaActiva.classList.add('activa');
       
-      // Inicializar carruseles de la vista si los tiene
       vistaActiva.querySelectorAll('.carousel-wrapper').forEach(wrapper => {
         initCarousel(wrapper);
       });
@@ -739,7 +1065,7 @@
     if (seccionScrollear) {
       setTimeout(() => {
         document.getElementById(seccionScrollear).scrollIntoView({ behavior: 'smooth' });
-      }, 300);
+      }, 280);
     }
 
     cerrarMenu();
@@ -759,7 +1085,7 @@
     hamburgerBtn.innerHTML = '☰';
   }
 
-  // --- CARRUSEL DE MOTOS (VISTAS INTERNAS) ---
+  // --- CARRUSEL DE MOTOS ---
   function initCarousel(wrapper) {
     const container = wrapper.querySelector('.carousel-container');
     if (!container) return;
@@ -864,7 +1190,7 @@
     
     let mensaje = `¡Hola Motos BERA! 👋 Quisiera generar una orden.\n\n`;
     mensaje += `🏍️ *Modelo:* ${modelo}\n`;
-    mensaje += `💰 *Precio Ref:* $${precio}\n`;
+    mensaje += `💰 *Precio Ref:* $${precio} (sujeto a confirmación)\n`;
     mensaje += `🎨 *Color:* ${color}\n`;
     mensaje += `💳 *Pago:* ${pago}\n`;
     mensaje += `👤 *Cliente:* ${nombre}\n`;
@@ -888,11 +1214,11 @@
         observer.unobserve(entry.target);
       }
     });
-  }, { root: null, rootMargin: '0px', threshold: 0.15 });
+  }, { root: null, rootMargin: '0px', threshold: 0.12 });
 
   revealElements.forEach(el => revealObserver.observe(el));
-
 </script>
 
 </body>
 </html>
+
